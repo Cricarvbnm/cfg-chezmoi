@@ -21,10 +21,10 @@
 [core]
 	autocrlf = "input"
 
-{{ if eq .chezmoi.os "linux" -}}
 [include]
 	path = delta.conf
 
+{{ if eq .chezmoi.os "linux" -}}
 [core]
 	askPass = ksshaskpass
 {{- end }}
