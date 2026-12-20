@@ -1,4 +1,10 @@
 {{- $proxyPort := 7890 -}}
+### ATOMGIT DEVENV CONFIGURATION START
+### WARNING: DO NOT MODIFY THIS REGION
+Include "C:\Users\Alec\.atomgitdevenv\.ssh\config"
+Include "~/.atomgitdevenv/.ssh/config"
+### ATOMGIT DEVENV CONFIGURATION END
+
 Include config.d/*
 {{ if .proxy }}
 Host !*.local *
