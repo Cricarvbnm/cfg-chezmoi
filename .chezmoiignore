@@ -31,3 +31,7 @@ AGENTS.md
 {{ if not .windows }}
 AppData
 {{ end }}
+
+{{ if not (and .linux .pacman .proxy) }}
+.local/bin/yay
+{{ end }}

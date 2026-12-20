@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+base_proxy="${HTTP_PROXY:-${http_proxy:-}}"
+if [[ "$base_proxy" =~ ^(.*):[0-9]+/?$ ]]; then
+    proxy="${BASH_REMATCH[1]}:7893"
+    export HTTP_PROXY="$proxy" HTTPS_PROXY="$proxy" ALL_PROXY="$proxy"
+    export http_proxy="$proxy" https_proxy="$proxy" all_proxy="$proxy"
+fi
+exec /usr/bin/yay "$@"
