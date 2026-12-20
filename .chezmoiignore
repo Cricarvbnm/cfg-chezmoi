@@ -13,7 +13,6 @@ AGENTS.md
 {{ if not .linux }}
 .config/fish
 .npmrc
-.codex
 .ssh/cm
 {{ end }}
 
