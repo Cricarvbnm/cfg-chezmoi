@@ -8,14 +8,6 @@ type = "git-repo"
 url = "ssh://git@github.com/Cricarvbnm/cfg-lazyvim.git"
 refreshPeriod = "168h"
 
-# Personal knowledge vault
-{{ if and .alec .desktop }}
-["knowledge"]
-type = "git-repo"
-url = "ssh://git@github.com/Cricarvbnm/knowledge-vault.git"
-refreshPeriod = "168h"
-{{ end }}
-
 # Presentation toolkit
 {{ if .desktop }}
 ["Projects/ppt-master"]
