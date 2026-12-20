@@ -20,6 +20,10 @@ AGENTS.md
 .config/tieba-sign
 {{ end }}
 
+{{ if not .alec }}
+.ssh/config.d/hosts
+{{ end }}
+
 {{ if not .linux }}
 .config/opencode
 {{ end }}
