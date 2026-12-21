@@ -6,8 +6,14 @@ Include "~/.atomgitdevenv/.ssh/config"
 ### ATOMGIT DEVENV CONFIGURATION END
 
 Include config.d/*
+{{ if .alec }}
+Host *
+	CanonicalizeHostname always
+	CanonicalizeMaxDots 0
+	CanonicalDomains tail10f025.ts.net
+{{- end }}
 {{ if .proxy }}
-Host !*.local !*.ts.net *
+Match final host !*.local,!*.ts.net,*
 {{- if and (index .proxy "user") (index .proxy "password") }}
 	ProxyCommand env HTTP_PROXY_USER={{ .proxy.user }} HTTP_PROXY_PASSWORD={{ .proxy.password }} connect -H {{ .proxy.ip }}:{{ $proxyPort }} %h %p
 {{- else }}
