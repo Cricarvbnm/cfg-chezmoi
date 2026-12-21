@@ -1,0 +1,6 @@
+if [ -z "${__USER_ENV_D_LOADED:-}" ] && [ -x /usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator ]; then
+    set -a
+    eval "$(/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator)"
+    set +a
+    export __USER_ENV_D_LOADED=1
+fi

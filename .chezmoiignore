@@ -3,7 +3,7 @@
 AGENTS.md
 
 {{ if not .proxy }}
-.config/fish/conf.d/proxy.fish
+.config/environment.d/20-proxy.conf
 {{ end }}
 
 {{ if not .desktop }}
@@ -11,8 +11,10 @@ AGENTS.md
 {{ end }}
 
 {{ if not .linux }}
+.config/environment.d
 .config/fish
 .npmrc
+.profile
 .ssh/cm
 {{ end }}
 

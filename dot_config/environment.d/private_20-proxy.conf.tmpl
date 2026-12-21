@@ -1,0 +1,12 @@
+{{- $proxyAuth := "" -}}
+{{- if and (index .proxy "user") (index .proxy "password") -}}
+{{-   $proxyAuth = printf "%s:%s@" .proxy.user .proxy.password -}}
+{{- end -}}
+HTTP_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+HTTPS_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+ALL_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+NO_PROXY=localhost,::,127.0.0.1,*.local,100.64.0.0/10,*.ts.net
+http_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+https_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+all_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
+no_proxy=localhost,::,127.0.0.1,*.local,100.64.0.0/10,*.ts.net
