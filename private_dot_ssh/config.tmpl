@@ -7,7 +7,7 @@ Include "~/.atomgitdevenv/.ssh/config"
 
 Include config.d/*
 {{ if .proxy }}
-Host !*.local *
+Host !*.local !*.ts.net *
 {{- if and (index .proxy "user") (index .proxy "password") }}
 	ProxyCommand env HTTP_PROXY_USER={{ .proxy.user }} HTTP_PROXY_PASSWORD={{ .proxy.password }} connect -H {{ .proxy.ip }}:{{ $proxyPort }} %h %p
 {{- else }}
