@@ -5,8 +5,8 @@
 HTTP_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
 HTTPS_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
 ALL_PROXY=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
-NO_PROXY=localhost,::,127.0.0.1,*.local,100.64.0.0/10,*.ts.net
+NO_PROXY=localhost,127.0.0.1,::1,.local,.ts.net,100.64.0.0/10,fd7a:115c:a1e0::/48
 http_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
 https_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
 all_proxy=http://{{ $proxyAuth }}{{ .proxy.ip }}:7890
-no_proxy=localhost,::,127.0.0.1,*.local,100.64.0.0/10,*.ts.net
+no_proxy=localhost,127.0.0.1,::1,.local,.ts.net,100.64.0.0/10,fd7a:115c:a1e0::/48
